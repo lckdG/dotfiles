@@ -5,6 +5,7 @@ local pyright = require('lsp.pyright')
 local ts_ls = require('lsp.ts_ls')
 local gopls = require('lsp.gopls')
 local cssls = require('lsp.cssls')
+local unreal_angelscript = require('lsp.unreal_angelscript')
 
 return {
     lua_ls = lua_ls,
@@ -14,5 +15,6 @@ return {
     ts_ls = ts_ls,
     gopls = gopls,
     cssls = cssls,
+    unreal_angelscript = unreal_angelscript,
 }
 

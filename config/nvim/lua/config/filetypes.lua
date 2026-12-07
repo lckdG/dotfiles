@@ -3,6 +3,7 @@ vim.filetype.add {
         shader = 'glsl',
         cginc = 'glsl',
         hlsl = 'glsl',
+        as = 'angelscript',
     },
     pattern = {
         ['.*%.Jenkinsfile'] = 'groovy',
@@ -30,5 +31,18 @@ vim.api.nvim_create_autocmd('FileType', {
     callback = function ()
         local tail = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t")
         vim.opt_local.expandtab = tail ~= ".clangd"
+    end
+})
+
+local angelscript_au = vim.api.nvim_create_augroup('angelscript_augroup', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = "angelscript",
+    group = angelscript_au,
+    callback = function (ev)
+        vim.opt_local.expandtab = false
+
+        -- NOTE: We are using the closest treesitter grammar to AngelScript
+        -- Can be migrated to AngelScript TS later
+        vim.treesitter.start(ev.buf, "cpp")
     end
 })
