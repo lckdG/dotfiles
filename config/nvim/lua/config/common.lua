@@ -50,12 +50,14 @@ vim.o.foldenable = true
 -- Shell configs
 if vim.fn.has("win32") == 1 then
     -- Set ups for using powershell with nvim
-    vim.o.shell = "powershell.exe"
-    vim.o.shellxquote = ''
-    vim.o.shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command '
-    vim.o.shellquote = ''
-    vim.o.shellpipe = '| Out-File -Encoding UTF8 %s'
-    vim.o.shellredir = '| Out-File -Encoding UTF8 %s'
+    -- vim.o.shell = "powershell.exe"
+    -- vim.o.shellxquote = ''
+    -- vim.o.shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command '
+    -- vim.o.shellquote = ''
+    -- vim.o.shellpipe = '| Out-File -Encoding UTF8 %s'
+    -- vim.o.shellredir = '| Out-File -Encoding UTF8 %s'
+    -- Or using cmd if powershell's BOM makes you crazy
+    vim.o.shell = "cmd.exe"
 elseif vim.fn.has("linux") == 1 then
     vim.o.shell = "/usr/bin/fish"
 end
