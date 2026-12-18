@@ -34,6 +34,15 @@ vim.api.nvim_create_autocmd('FileType', {
     end
 })
 
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { "c", "cpp", "h", "hpp" },
+    group = ft_augroup,
+    callback = function ()
+        vim.opt_local.ft = "cpp"
+        vim.opt_local.expandtab = false
+    end
+})
+
 local angelscript_au = vim.api.nvim_create_augroup('angelscript_augroup', { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
     pattern = "angelscript",

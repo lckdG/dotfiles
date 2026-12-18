@@ -39,7 +39,7 @@ vim.o.laststatus = 2
 vim.g.telescope_enable_ignore_patterns = true
 
 -- Session configs
-vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
+vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,localoptions"
 
 -- Fold configs
 vim.o.foldcolumn = '1'
